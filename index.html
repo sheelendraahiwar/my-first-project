@@ -1,12 +1,60 @@
-#in
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Problem-Grievance Cause Intelligence</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Problem-Driven Case Intelligence - Complaint System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Smart Complaint Registration & Resolution System</h1>
+    <p>Register issues, detect duplicate cases, and track resolutions.</p>
+  </header>
 
-<style>
+  <main>
+    <section class="form-section" aria-labelledby="form-heading">
+      <h2 id="form-heading">Register a New Complaint</h2>
+      <form id="complaintForm">
+        <div class="form-group">
+          <label for="userName">Your Name</label>
+          <input type="text" id="userName" required placeholder="Enter your full name">
+        </div>
+
+        <div class="form-group">
+          <label for="category">Issue Category</label>
+          <select id="category" required>
+            <option value="Technical">Technical Issue</option>
+            <option value="Service">Service Delay</option>
+            <option value="Billing">Billing / Payment</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="complaintText">Complaint Description</label>
+          <textarea id="complaintText" rows="4" required placeholder="Describe your problem clearly..."></textarea>
+        </div>
+
+        <button type="submit">Submit Complaint</button>
+      </form>
+      <div id="alertBox" role="alert" aria-live="polite"></div>
+    </section>
+
+    <section class="list-section" aria-labelledby="list-heading">
+      <h2 id="list-heading">Registered Complaints & Status</h2>
+      <ul id="complaintList"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Problem-Driven Case Intelligence System</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
 :root {
   --bg:#f3f6fc;
   --card:#ffffff;
