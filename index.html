@@ -1,0 +1,1543 @@
+#in
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Problem-Grievance Cause Intelligence</title>
+
+<style>
+:root {
+  --bg:#f3f6fc;
+  --card:#ffffff;
+  --primary:#3157d5;
+  --dark:#17233d;
+  --muted:#718096;
+  --border:#e4e9f2;
+  --green:#16845b;
+  --red:#d44848;
+  --orange:#c47a19;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:var(--bg);
+  color:var(--dark);
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.auth{
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  padding:20px;
+}
+.auth-box{
+  width:100%;
+  max-width:430px;
+  background:white;
+  padding:30px;
+  border-radius:18px;
+  box-shadow:0 10px 35px #182b5015;
+}
+.auth-box h1{font-size:23px;line-height:1.4}
+.auth-box p{color:var(--muted);font-size:14px}
+.auth-tabs{display:flex;gap:8px;margin:20px 0}
+.auth-tabs button{flex:1}
+.app{min-height:100vh}
+.topbar{
+  background:#172747;
+  color:white;
+  padding:17px 25px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
+.brand{font-size:17px;font-weight:bold}
+.brand small{display:block;font-size:11px;color:#b7c5e1;margin-top:5px}
+.top-actions{display:flex;gap:10px;align-items:center}
+.layout{display:flex;min-height:calc(100vh - 70px)}
+.sidebar{
+  width:225px;
+  background:white;
+  padding:20px 12px;
+  border-right:1px solid var(--border);
+  flex-shrink:0;
+}
+.nav{
+  display:block;
+  width:100%;
+  text-align:left;
+  border:0;
+  padding:13px;
+  margin:4px 0;
+  background:transparent;
+  border-radius:9px;
+  color:#56647b;
+  font-size:14px;
+}
+.nav.active,.nav:hover{
+  background:#edf1ff;
+  color:var(--primary);
+  font-weight:bold;
+}
+main{flex:1;padding:25px;min-width:0}
+.page{display:none}
+.page.active{display:block}
+h2{margin-top:0;font-size:23px}
+.subtitle{color:var(--muted);font-size:14px;margin-top:-10px}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:15px;
+  margin:20px 0;
+}
+.stat,.panel{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:18px;
+  box-shadow:0 3px 12px #243b6507;
+}
+.stat p{margin:0;color:var(--muted);font-size:13px}
+.stat h2{font-size:28px;margin:12px 0 0}
+.stat.blue{border-left:4px solid var(--primary)}
+.stat.green{border-left:4px solid var(--green)}
+.stat.orange{border-left:4px solid var(--orange)}
+.stat.red{border-left:4px solid var(--red)}
+.panel{margin-bottom:18px}
+.panel h3{margin-top:0;font-size:17px}
+.form-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
+}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+label{font-size:13px;font-weight:bold;color:#46536b}
+input,select,textarea{
+  width:100%;
+  border:1px solid #dce2ec;
+  border-radius:8px;
+  padding:11px;
+  background:white;
+  color:var(--dark);
+  outline:none;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--primary);
+  box-shadow:0 0 0 3px #3157d518;
+}
+textarea{min-height:90px;resize:vertical}
+.btn{
+  border:0;
+  border-radius:8px;
+  background:var(--primary);
+  color:white;
+  padding:11px 16px;
+  font-weight:bold;
+}
+.btn:hover{opacity:.9}
+.btn.secondary{background:#e9eefb;color:var(--primary)}
+.btn.danger{background:#fff0f0;color:var(--red)}
+.btn.success{background:#e8f7ef;color:var(--green)}
+.btn.small{padding:7px 10px;font-size:12px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.toolbar{
+  display:flex;gap:10px;flex-wrap:wrap;
+  margin-bottom:15px;
+}
+.toolbar>*{flex:1;min-width:130px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{
+  padding:12px 10px;
+  border-bottom:1px solid var(--border);
+  text-align:left;
+  vertical-align:top;
+}
+th{background:#f7f9fd;color:#596780;white-space:nowrap}
+td select{min-width:125px;padding:7px}
+.badge{
+  display:inline-block;padding:5px 9px;
+  border-radius:20px;font-size:11px;font-weight:bold;
+  white-space:nowrap;
+}
+.Open{background:#fff0e9;color:#b55a24}
+.In-Progress{background:#fff5d9;color:#936711}
+.Resolved{background:#e3f7ed;color:#14794e}
+.repeat{background:#fce9ec;color:#b42e47}
+.muted{color:var(--muted)}
+.empty{text-align:center;padding:30px;color:var(--muted)}
+.history-item{
+  border-left:3px solid #a8b8ee;
+  padding:2px 0 13px 15px;
+  margin-left:5px;
+}
+.history-item small{color:var(--muted)}
+.report-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
+}
+.bar-row{margin:14px 0}
+.bar-head{display:flex;justify-content:space-between;font-size:13px}
+.bar{height:9px;background:#edf0f6;border-radius:9px;margin-top:7px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--primary);border-radius:9px}
+.modal{
+  position:fixed;inset:0;background:#101a30a8;
+  display:grid;place-items:center;padding:15px;z-index:10;
+}
+.modal-box{
+  background:white;border-radius:15px;padding:22px;
+  max-width:650px;width:100%;max-height:85vh;overflow:auto;
+}
+.close-row{display:flex;justify-content:space-between;align-items:center}
+.toast{
+  position:fixed;bottom:20px;right:20px;
+  background:#172747;color:white;padding:13px 18px;
+  border-radius:9px;z-index:30;display:none;
+}
+.footer-note{font-size:12px;color:var(--muted);margin-top:20px}
+@media(max-width:900px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .sidebar{width:180px}
+}
+@media(max-width:650px){
+  .layout{display:block}
+  .sidebar{
+    width:100%;display:flex;overflow-x:auto;
+    padding:8px;border-right:0;border-bottom:1px solid var(--border);
+  }
+  .nav{width:auto;white-space:nowrap}
+  main{padding:15px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .form-grid,.report-grid{grid-template-columns:1fr}
+  .topbar{padding:13px}
+  .brand{font-size:14px}
+  .top-actions{font-size:12px}
+}
+@media print{
+  .topbar,.sidebar,.no-print,.actions,.toolbar{display:none!important}
+  .layout{display:block}
+  main{padding:0}
+  .page{display:none!important}
+  #complaintsPage{display:block!important}
+  body{background:white}
+  .panel,.stat{box-shadow:none;break-inside:avoid}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= LOGIN / REGISTRATION ================= -->
+
+<section class="auth" id="authScreen">
+  <div class="auth-box">
+    <h1>Problem-Grievance Cause Intelligence</h1>
+    <p>Repeat Complaint Prevention System</p>
+
+    <div class="auth-tabs">
+      <button class="btn" id="loginTab" onclick="showAuth('login')">Login</button>
+      <button class="btn secondary" id="registerTab" onclick="showAuth('register')">Register</button>
+    </div>
+
+    <form id="loginForm">
+      <div class="field">
+        <label>Email</label>
+        <input type="email" id="loginEmail" required>
+      </div><br>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="loginPassword" required>
+      </div>
+      <div class="actions">
+        <button class="btn" type="submit">Login</button>
+      </div>
+    </form>
+
+    <form id="registerForm" class="hidden">
+      <div class="field">
+        <label>Full Name</label>
+        <input id="regName" required maxlength="70">
+      </div><br>
+      <div class="field">
+        <label>Email</label>
+        <input type="email" id="regEmail" required>
+      </div><br>
+      <div class="field">
+        <label>Password (minimum 8 characters)</label>
+        <input type="password" id="regPassword" minlength="8" required>
+      </div><br>
+      <div class="field">
+        <label>Confirm Password</label>
+        <input type="password" id="regConfirm" required>
+      </div>
+      <div class="actions">
+        <button class="btn" type="submit">Create Account</button>
+      </div>
+    </form>
+
+    <p class="footer-note">
+      First registered account becomes the initial Admin.
+      Later accounts receive the User role.
+    </p>
+  </div>
+</section>
+
+<!-- ================= MAIN APPLICATION ================= -->
+
+<div class="app hidden" id="appScreen">
+
+<header class="topbar">
+  <div class="brand">
+    Problem-Grievance Cause Intelligence
+    <small>Repeat Complaint Prevention Dashboard</small>
+  </div>
+  <div class="top-actions">
+    <span id="currentUser"></span>
+    <button class="btn secondary small" onclick="logout()">Logout</button>
+  </div>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+  <button class="nav active" data-page="dashboardPage">▦ Dashboard</button>
+  <button class="nav" data-page="registrationPage">＋ Register Complaint</button>
+  <button class="nav" data-page="complaintsPage">▤ Complaints</button>
+  <button class="nav" data-page="repeatPage">↻ Repeat Analysis</button>
+  <button class="nav" data-page="reportsPage">▥ Advanced Reports</button>
+  <button class="nav hidden" id="adminNav" data-page="adminPage">⚙ Admin Panel</button>
+</aside>
+
+<main>
+
+<!-- DASHBOARD -->
+
+<section class="page active" id="dashboardPage">
+  <h2>Dashboard Overview</h2>
+  <p class="subtitle">Complaint management and repeat cause intelligence.</p>
+
+  <div class="grid">
+    <div class="stat blue"><p>Total Complaints</p><h2 id="totalCount">0</h2></div>
+    <div class="stat orange"><p>Open</p><h2 id="openCount">0</h2></div>
+    <div class="stat blue"><p>In Progress</p><h2 id="progressCount">0</h2></div>
+    <div class="stat green"><p>Resolved</p><h2 id="resolvedCount">0</h2></div>
+    <div class="stat red"><p>Repeat Groups</p><h2 id="repeatCount">0</h2></div>
+    <div class="stat orange"><p>Repeat Percentage</p><h2 id="repeatPercent">0%</h2></div>
+  </div>
+
+  <div class="panel">
+    <h3>Recent Complaints</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>ID</th><th>Category</th><th>Department</th><th>Date</th><th>Status</th></tr></thead>
+        <tbody id="recentTable"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>System Information</h3>
+    <p class="muted">The dashboard identifies possible repeat complaints by matching category, department/location and description keywords within a configurable time window.</p>
+    <p class="muted">Repeat matching is an indicator for review, not proof that two complaints have the same root cause.</p>
+  </div>
+</section>
+
+<!-- REGISTRATION -->
+
+<section class="page" id="registrationPage">
+  <h2>Register New Complaint</h2>
+  <p class="subtitle">Nayi complaint ki details enter karein.</p>
+
+  <div class="panel">
+    <form id="complaintForm">
+      <div class="form-grid">
+
+        <div class="field">
+          <label>Complaint ID *</label>
+          <input id="complaintId" required maxlength="30" placeholder="Example: CMP-001">
+        </div>
+
+        <div class="field">
+          <label>Complaint Date *</label>
+          <input type="date" id="complaintDate" required>
+        </div>
+
+        <div class="field">
+          <label>Category *</label>
+          <select id="category" required>
+            <option value="">Select Category</option>
+            <option>Water Supply</option>
+            <option>Electricity</option>
+            <option>Road Maintenance</option>
+            <option>Sanitation</option>
+            <option>Education</option>
+            <option>Healthcare</option>
+            <option>Public Transport</option>
+            <option>Administration</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Department / Location *</label>
+          <input id="department" required maxlength="100" placeholder="Example: Ward 5">
+        </div>
+
+        <div class="field full">
+          <label>Complaint Description *</label>
+          <textarea id="description" required minlength="5" maxlength="2000" placeholder="Describe the problem..."></textarea>
+        </div>
+
+        <div class="field">
+          <label>Complainant Name *</label>
+          <input id="complainant" required maxlength="70">
+        </div>
+
+        <div class="field">
+          <label>Contact Number</label>
+          <input id="contact" type="tel" maxlength="20" placeholder="Optional">
+        </div>
+
+        <div class="field">
+          <label>Status *</label>
+          <select id="status" required>
+            <option>Open</option>
+            <option>In Progress</option>
+            <option>Resolved</option>
+          </select>
+        </div>
+
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn">Save Complaint</button>
+        <button type="reset" class="btn secondary">Clear Form</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- COMPLAINTS -->
+
+<section class="page" id="complaintsPage">
+  <h2>Complaint Management</h2>
+  <p class="subtitle">Search, filter and track complaint history.</p>
+
+  <div class="panel">
+    <div class="toolbar">
+      <input id="searchInput" placeholder="Search ID, name, department...">
+      <select id="filterCategory">
+        <option value="">All Categories</option>
+      </select>
+      <select id="filterStatus">
+        <option value="">All Statuses</option>
+        <option>Open</option>
+        <option>In Progress</option>
+        <option>Resolved</option>
+      </select>
+      <input type="date" id="fromDate" title="From Date">
+      <input type="date" id="toDate" title="To Date">
+      <button class="btn secondary" onclick="clearFilters()">Clear Filters</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Complaint ID</th><th>Date</th><th>Category</th>
+            <th>Department</th><th>Complainant</th><th>Status</th><th>History</th>
+          </tr>
+        </thead>
+        <tbody id="complaintsTable"></tbody>
+      </table>
+    </div>
+    <p id="complaintTotal" class="muted"></p>
+  </div>
+</section>
+
+<!-- REPEAT ANALYSIS -->
+
+<section class="page" id="repeatPage">
+  <h2>Repeat Complaint Intelligence</h2>
+  <p class="subtitle">Same category and similar cause ke repeated patterns.</p>
+
+  <div class="panel">
+    <div class="toolbar">
+      <label class="field">
+        <span>Time Window (Days)</span>
+        <input type="number" id="repeatWindow" min="1" max="365" value="30">
+      </label>
+      <label class="field">
+        <span>Minimum Group Count</span>
+        <input type="number" id="minRepeat" min="2" max="100" value="2">
+      </label>
+      <button class="btn" onclick="renderRepeats()">Analyze Complaints</button>
+    </div>
+    <p class="muted">Default matching: same category + same department/location + matching cause keywords, within the selected number of days.</p>
+  </div>
+
+  <div id="repeatResults"></div>
+</section>
+
+<!-- REPORTS -->
+
+<section class="page" id="reportsPage">
+  <h2>Advanced Reports</h2>
+  <p class="subtitle">Export data and analyze complaint trends.</p>
+
+  <div class="panel no-print">
+    <h3>Report Actions</h3>
+    <div class="actions">
+      <button class="btn" onclick="printReport()">PDF Complaint Report</button>
+      <button class="btn success" onclick="exportCSV()">Excel / CSV Export</button>
+      <button class="btn secondary" onclick="renderReports()">Refresh Reports</button>
+    </div>
+    <p class="footer-note">PDF option browser ke Print → Save as PDF feature ka use karta hai. CSV Excel mein open ho sakti hai.</p>
+  </div>
+
+  <div class="report-grid">
+    <div class="panel">
+      <h3>Department Performance</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Department</th><th>Total</th><th>Resolved</th><th>Repeat</th></tr></thead>
+          <tbody id="departmentReport"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Monthly Complaint Analysis</h3>
+      <div id="monthlyReport"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ADMIN -->
+
+<section class="page" id="adminPage">
+  <h2>Admin Control Panel</h2>
+  <p class="subtitle">Manage registered users and all complaint records.</p>
+
+  <div class="panel">
+    <h3>User Management</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Action</th></tr></thead>
+        <tbody id="usersTable"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>All Complaints Status Control</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>ID</th><th>Owner</th><th>Department</th><th>Status</th></tr></thead>
+        <tbody id="adminComplaints"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Demo Data</h3>
+    <p class="muted">Sample complaints add karke repeat detection aur reports test karein.</p>
+    <button class="btn" onclick="loadSampleData()">Load Sample Data</button>
+    <button class="btn danger" onclick="clearAllComplaints()">Delete All Complaints</button>
+  </div>
+</section>
+
+</main>
+</div>
+</div>
+
+<!-- HISTORY MODAL -->
+
+<div class="modal hidden" id="historyModal">
+  <div class="modal-box">
+    <div class="close-row">
+      <h3 id="historyTitle">Complaint History</h3>
+      <button class="btn danger small" onclick="closeHistory()">Close</button>
+    </div>
+    <div id="historyContent"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+
+/* ==========================================
+   1. STORAGE AND APPLICATION STATE
+========================================== */
+
+const KEYS = {
+  users: "pgci_users_v1",
+  complaints: "pgci_complaints_v1",
+  session: "pgci_session_v1"
+};
+
+const getData = key => {
+  try {
+    return JSON.parse(localStorage.getItem(key)) || [];
+  } catch {
+    return [];
+  }
+};
+
+const saveData = (key, data) =>
+  localStorage.setItem(key, JSON.stringify(data));
+
+let users = getData(KEYS.users);
+let complaints = getData(KEYS.complaints);
+let currentUser = null;
+
+const today = () => new Date().toISOString().slice(0,10);
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+function toast(message) {
+  const el = document.getElementById("toast");
+  el.textContent = message;
+  el.style.display = "block";
+  setTimeout(() => el.style.display = "none", 2600);
+}
+
+function saveAll() {
+  saveData(KEYS.users, users);
+  saveData(KEYS.complaints, complaints);
+}
+
+/* ==========================================
+   2. PASSWORD HASHING
+========================================== */
+
+/*
+  PBKDF2 + SHA-256 hashing with a random salt.
+  This is stronger than storing plain text passwords.
+
+  IMPORTANT:
+  A browser-only app cannot provide true secure authentication.
+  LocalStorage and JavaScript can be modified by the device owner.
+  For production, use server-side authentication and database storage.
+*/
+
+function toBase64(buffer) {
+  return btoa(String.fromCharCode(...new Uint8Array(buffer)));
+}
+
+async function hashPassword(password, salt) {
+  const encoder = new TextEncoder();
+
+  const key = await crypto.subtle.importKey(
+    "raw",
+    encoder.encode(password),
+    "PBKDF2",
+    false,
+    ["deriveBits"]
+  );
+
+  const result = await crypto.subtle.deriveBits({
+    name: "PBKDF2",
+    salt: salt,
+    iterations: 150000,
+    hash: "SHA-256"
+  }, key, 256);
+
+  return toBase64(result);
+}
+
+async function createPasswordHash(password) {
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const hash = await hashPassword(password, salt);
+
+  return {
+    salt: toBase64(salt),
+    hash: hash
+  };
+}
+
+async function verifyPassword(password, user) {
+  const salt = Uint8Array.from(atob(user.salt), c => c.charCodeAt(0));
+  const hash = await hashPassword(password, salt);
+  return hash === user.passwordHash;
+}
+
+/* ==========================================
+   3. USER REGISTRATION AND LOGIN
+========================================== */
+
+function showAuth(mode) {
+  const isLogin = mode === "login";
+
+  document.getElementById("loginForm").classList.toggle("hidden", !isLogin);
+  document.getElementById("registerForm").classList.toggle("hidden", isLogin);
+
+  document.getElementById("loginTab").className =
+    isLogin ? "btn" : "btn secondary";
+
+  document.getElementById("registerTab").className =
+    isLogin ? "btn secondary" : "btn";
+}
+
+document.getElementById("registerForm").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  const name = document.getElementById("regName").value.trim();
+  const email = document.getElementById("regEmail").value.trim().toLowerCase();
+  const password = document.getElementById("regPassword").value;
+  const confirm = document.getElementById("regConfirm").value;
+
+  if (password.length < 8) {
+    return toast("Password must be at least 8 characters.");
+  }
+
+  if (password !== confirm) {
+    return toast("Passwords do not match.");
+  }
+
+  if (users.some(u => u.email === email)) {
+    return toast("Email already registered.");
+  }
+
+  if (!crypto.subtle) {
+    return toast("Secure hashing requires HTTPS or localhost.");
+  }
+
+  const credentials = await createPasswordHash(password);
+
+  /*
+    The first account is the initial administrator.
+    Subsequent registrations receive regular User access.
+    This is only suitable for a local demo, not a shared deployment.
+  */
+
+  const role = users.length === 0 ? "Admin" : "User";
+
+  users.push({
+    id: crypto.randomUUID(),
+    name,
+    email,
+    salt: credentials.salt,
+    passwordHash: credentials.hash,
+    role,
+    createdAt: new Date().toISOString()
+  });
+
+  saveAll();
+  e.target.reset();
+
+  toast("Account created. Role: " + role);
+  showAuth("login");
+});
+
+document.getElementById("loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  if (!crypto.subtle) {
+    return toast("Secure hashing requires HTTPS or localhost.");
+  }
+
+  const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+  const password = document.getElementById("loginPassword").value;
+
+  const user = users.find(u => u.email === email);
+
+  if (!user || !(await verifyPassword(password, user))) {
+    return toast("Invalid email or password.");
+  }
+
+  currentUser = user;
+  localStorage.setItem(KEYS.session, user.id);
+  enterDashboard();
+});
+
+function logout() {
+  localStorage.removeItem(KEYS.session);
+  currentUser = null;
+
+  document.getElementById("appScreen").classList.add("hidden");
+  document.getElementById("authScreen").classList.remove("hidden");
+  showAuth("login");
+}
+
+function enterDashboard() {
+  document.getElementById("authScreen").classList.add("hidden");
+  document.getElementById("appScreen").classList.remove("hidden");
+
+  document.getElementById("currentUser").textContent =
+    currentUser.name + " (" + currentUser.role + ")";
+
+  document.getElementById("adminNav").classList.toggle(
+    "hidden", currentUser.role !== "Admin"
+  );
+
+  navigate("dashboardPage");
+  refreshAll();
+}
+
+/* ==========================================
+   4. ROLE-BASED DATA ACCESS
+========================================== */
+
+function isAdmin() {
+  return currentUser?.role === "Admin";
+}
+
+function visibleComplaints() {
+  if (isAdmin()) return complaints;
+
+  return complaints.filter(c => c.ownerId === currentUser.id);
+}
+
+/* ==========================================
+   5. NAVIGATION
+========================================== */
+
+document.querySelectorAll(".nav").forEach(button => {
+  button.addEventListener("click", () => {
+    navigate(button.dataset.page);
+  });
+});
+
+function navigate(pageId) {
+  if (pageId === "adminPage" && !isAdmin()) {
+    return toast("Admin permission required.");
+  }
+
+  document.querySelectorAll(".page").forEach(p =>
+    p.classList.remove("active")
+  );
+
+  document.querySelectorAll(".nav").forEach(n =>
+    n.classList.remove("active")
+  );
+
+  document.getElementById(pageId).classList.add("active");
+
+  const nav = document.querySelector(`[data-page="${pageId}"]`);
+  if (nav) nav.classList.add("active");
+
+  if (pageId === "repeatPage") renderRepeats();
+  if (pageId === "reportsPage") renderReports();
+  if (pageId === "adminPage") renderAdmin();
+}
+
+/* ==========================================
+   6. COMPLAINT REGISTRATION
+========================================== */
+
+document.getElementById("complaintDate").value = today();
+
+document.getElementById("complaintForm").addEventListener("submit", e => {
+  e.preventDefault();
+
+  const id = document.getElementById("complaintId").value.trim();
+  const date = document.getElementById("complaintDate").value;
+  const category = document.getElementById("category").value;
+  const department = document.getElementById("department").value.trim();
+  const description = document.getElementById("description").value.trim();
+  const complainant = document.getElementById("complainant").value.trim();
+  const contact = document.getElementById("contact").value.trim();
+  const status = document.getElementById("status").value;
+
+  if (new Date(date + "T00:00:00") > new Date(today() + "T23:59:59")) {
+    return toast("Future complaint dates are not allowed.");
+  }
+
+  if (complaints.some(c => c.id.toLowerCase() === id.toLowerCase())) {
+    return toast("Complaint ID already exists.");
+  }
+
+  if (!id || !category || !department || description.length < 5 || !complainant) {
+    return toast("Please fill all required fields.");
+  }
+
+  const now = new Date().toISOString();
+
+  complaints.push({
+    id,
+    date,
+    category,
+    department,
+    description,
+    complainant,
+    contact,
+    status,
+    ownerId: currentUser.id,
+    history: [{
+      status,
+      note: "Complaint registered.",
+      time: now,
+      by: currentUser.name
+    }],
+    createdAt: now,
+    updatedAt: now
+  });
+
+  saveAll();
+  e.target.reset();
+  document.getElementById("complaintDate").value = today();
+
+  toast("Complaint registered successfully.");
+  refreshAll();
+  navigate("complaintsPage");
+});
+
+/* ==========================================
+   7. COMPLAINT FILTERING AND TABLE
+========================================== */
+
+["searchInput","filterCategory","filterStatus","fromDate","toDate"]
+.forEach(id => {
+  document.getElementById(id).addEventListener("input", renderComplaints);
+});
+
+function clearFilters() {
+  ["searchInput","filterCategory","filterStatus","fromDate","toDate"]
+  .forEach(id => document.getElementById(id).value = "");
+
+  renderComplaints();
+}
+
+function populateCategories() {
+  const select = document.getElementById("filterCategory");
+  const old = select.value;
+
+  const categories = [...new Set(visibleComplaints().map(c => c.category))];
+
+  select.innerHTML = '<option value="">All Categories</option>' +
+    categories.map(c =>
+      `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`
+    ).join("");
+
+  select.value = old;
+}
+
+function filteredComplaints() {
+  const search = document.getElementById("searchInput").value.toLowerCase();
+  const category = document.getElementById("filterCategory").value;
+  const status = document.getElementById("filterStatus").value;
+  const from = document.getElementById("fromDate").value;
+  const to = document.getElementById("toDate").value;
+
+  return visibleComplaints().filter(c => {
+    const text = [
+      c.id,c.category,c.department,c.description,c.complainant
+    ].join(" ").toLowerCase();
+
+    return (
+      (!search || text.includes(search)) &&
+      (!category || c.category === category) &&
+      (!status || c.status === status) &&
+      (!from || c.date >= from) &&
+      (!to || c.date <= to)
+    );
+  }).sort((a,b) => b.date.localeCompare(a.date));
+}
+
+function statusBadge(status) {
+  return `<span class="badge ${status.replace(" ","-")}">${escapeHTML(status)}</span>`;
+}
+
+function renderComplaints() {
+  const data = filteredComplaints();
+  const tbody = document.getElementById("complaintsTable");
+
+  tbody.innerHTML = data.length ? data.map(c => `
+    <tr>
+      <td><b>${escapeHTML(c.id)}</b></td>
+      <td>${escapeHTML(c.date)}</td>
+      <td>${escapeHTML(c.category)}</td>
+      <td>${escapeHTML(c.department)}</td>
+      <td>${escapeHTML(c.complainant)}</td>
+      <td>${statusBadge(c.status)}</td>
+      <td><button class="btn secondary small" onclick="showHistory('${escapeHTML(c.id)}')">View History</button></td>
+    </tr>
+  `).join("") : `<tr><td colspan="7" class="empty">No complaints found.</td></tr>`;
+
+  document.getElementById("complaintTotal").textContent =
+    "Showing " + data.length + " complaints";
+}
+
+/* ==========================================
+   8. COMPLAINT HISTORY AND RESOLUTION TIMELINE
+========================================== */
+
+function showHistory(id) {
+  const c = visibleComplaints().find(x => x.id === id);
+  if (!c) return;
+
+  document.getElementById("historyTitle").textContent =
+    "Complaint: " + c.id;
+
+  const history = c.history || [];
+
+  document.getElementById("historyContent").innerHTML = `
+    <p><b>Category:</b> ${escapeHTML(c.category)}</p>
+    <p><b>Description:</b> ${escapeHTML(c.description)}</p>
+    <p><b>Department:</b> ${escapeHTML(c.department)}</p>
+    <p><b>Current Status:</b> ${statusBadge(c.status)}</p>
+    <hr>
+    <h4>Complaint History & Resolution Timeline</h4>
+    ${history.length ? history.map(h => `
+      <div class="history-item">
+        <b>${escapeHTML(h.status)}</b>
+        <p>${escapeHTML(h.note)}</p>
+        <small>${escapeHTML(new Date(h.time).toLocaleString())}
+        | By ${escapeHTML(h.by)}</small>
+      </div>
+    `).join("") : "<p>No history available.</p>"}
+  `;
+
+  document.getElementById("historyModal").classList.remove("hidden");
+}
+
+function closeHistory() {
+  document.getElementById("historyModal").classList.add("hidden");
+}
+
+/* ==========================================
+   9. REPEAT CAUSE DETECTION ENGINE
+========================================== */
+
+/*
+  EASY-TO-MODIFY REPEAT DETECTION FUNCTION
+
+  Rules:
+  1. Category must match.
+  2. Department/location must match (case-insensitive).
+  3. Description must share at least one meaningful keyword.
+  4. Complaints must be within the selected time window.
+
+  Common words are removed to reduce false matches.
+  This is a simple keyword approach, not AI/NLP semantic matching.
+
+  To make it stricter, increase the minimum keyword matches.
+  To use AI similarity, a separate trusted server/API would be needed.
+*/
+
+const STOP_WORDS = new Set([
+  "the","is","are","was","were","and","or","to","in","on","at",
+  "of","for","a","an","this","that","with","from","there","here",
+  "problem","issue","complaint","please","not","very","my","our",
+  "hai","hain","ka","ki","ke","ko","se","mein","me","aur","par",
+  "nahi","ho","raha","rahi","hoga","bahut","ek"
+]);
+
+function getKeywords(description) {
+  return new Set(
+    description.toLowerCase()
+      .replace(/[^a-z0-9\s]/g," ")
+      .split(/\s+/)
+      .filter(word => word.length >= 3 && !STOP_WORDS.has(word))
+  );
+}
+
+function areRepeats(a, b, windowDays) {
+  if (a.category.toLowerCase() !== b.category.toLowerCase()) return false;
+
+  if (a.department.trim().toLowerCase() !==
+      b.department.trim().toLowerCase()) return false;
+
+  const days = Math.abs(
+    (new Date(a.date + "T00:00:00") -
+     new Date(b.date + "T00:00:00")) / 86400000
+  );
+
+  if (days > windowDays) return false;
+
+  const wordsA = getKeywords(a.description);
+  const wordsB = getKeywords(b.description);
+
+  const common = [...wordsA].filter(w => wordsB.has(w));
+
+  // At least one meaningful shared keyword is required.
+  return common.length >= 1;
+}
+
+/*
+  Groups are built by comparing complaint pairs.
+  Connected complaints form one possible repeat-cause group.
+*/
+
+function detectRepeatGroups(records, windowDays, minCount) {
+  const data = [...records].sort((a,b) => a.date.localeCompare(b.date));
+  const parent = data.map((_,i) => i);
+
+  function find(x) {
+    if (parent[x] !== x) parent[x] = find(parent[x]);
+    return parent[x];
+  }
+
+  function union(a,b) {
+    const rootA = find(a);
+    const rootB = find(b);
+    if (rootA !== rootB) parent[rootB] = rootA;
+  }
+
+  for (let i=0; i<data.length; i++) {
+    for (let j=i+1; j<data.length; j++) {
+      if (areRepeats(data[i], data[j], windowDays)) {
+        union(i,j);
+      }
+    }
+  }
+
+  const groups = new Map();
+
+  data.forEach((item,index) => {
+    const root = find(index);
+    if (!groups.has(root)) groups.set(root, []);
+    groups.get(root).push(item);
+  });
+
+  return [...groups.values()]
+    .filter(group => group.length >= minCount)
+    .map(group => {
+      group.sort((a,b) => a.date.localeCompare(b.date));
+
+      return {
+        category: group[0].category,
+        department: group[0].department,
+        count: group.length,
+        firstDate: group[0].date,
+        lastDate: group[group.length-1].date,
+        complaints: group
+      };
+    })
+    .sort((a,b) => b.count-a.count);
+}
+
+function renderRepeats() {
+  const windowDays = Math.max(1,
+    Math.min(365, Number(document.getElementById("repeatWindow").value) || 30)
+  );
+
+  const minCount = Math.max(2,
+    Number(document.getElementById("minRepeat").value) || 2
+  );
+
+  const groups = detectRepeatGroups(visibleComplaints(), windowDays, minCount);
+  const container = document.getElementById("repeatResults");
+
+  if (!groups.length) {
+    container.innerHTML = `<div class="panel empty">No repeat complaint groups found for this time window.</div>`;
+    return;
+  }
+
+  container.innerHTML = groups.map((g,index) => `
+    <div class="panel">
+      <div class="close-row">
+        <h3>Repeat Group #${index+1}</h3>
+        <span class="badge repeat">${g.count} Complaints</span>
+      </div>
+      <p><b>Category:</b> ${escapeHTML(g.category)}</p>
+      <p><b>Department / Location:</b> ${escapeHTML(g.department)}</p>
+      <p><b>First Complaint:</b> ${escapeHTML(g.firstDate)}</p>
+      <p><b>Latest Complaint:</b> ${escapeHTML(g.lastDate)}</p>
+      <p><b>Related Complaint IDs:</b>
+        ${g.complaints.map(c => escapeHTML(c.id)).join(", ")}
+      </p>
+      <p class="muted">Possible common cause detected. Verify the root cause before taking corrective action.</p>
+    </div>
+  `).join("");
+}
+
+/* ==========================================
+   10. DASHBOARD SUMMARY
+========================================== */
+
+function refreshDashboard() {
+  const data = visibleComplaints();
+
+  const open = data.filter(c => c.status === "Open").length;
+  const progress = data.filter(c => c.status === "In Progress").length;
+  const resolved = data.filter(c => c.status === "Resolved").length;
+
+  const groups = detectRepeatGroups(data,30,2);
+  const repeatComplaints = new Set(
+    groups.flatMap(g => g.complaints.map(c => c.id))
+  );
+
+  const percent = data.length
+    ? (repeatComplaints.size / data.length * 100).toFixed(1)
+    : 0;
+
+  document.getElementById("totalCount").textContent = data.length;
+  document.getElementById("openCount").textContent = open;
+  document.getElementById("progressCount").textContent = progress;
+  document.getElementById("resolvedCount").textContent = resolved;
+  document.getElementById("repeatCount").textContent = groups.length;
+  document.getElementById("repeatPercent").textContent = percent + "%";
+
+  const recent = [...data]
+    .sort((a,b) => b.date.localeCompare(a.date))
+    .slice(0,5);
+
+  document.getElementById("recentTable").innerHTML = recent.length
+    ? recent.map(c => `
+      <tr>
+        <td>${escapeHTML(c.id)}</td>
+        <td>${escapeHTML(c.category)}</td>
+        <td>${escapeHTML(c.department)}</td>
+        <td>${escapeHTML(c.date)}</td>
+        <td>${statusBadge(c.status)}</td>
+      </tr>
+    `).join("")
+    : `<tr><td colspan="5" class="empty">No complaints registered yet.</td></tr>`;
+}
+
+/* ==========================================
+   11. ADVANCED REPORTS
+========================================== */
+
+function renderReports() {
+  const data = visibleComplaints();
+  const groups = detectRepeatGroups(data,30,2);
+
+  const repeatIds = new Set(
+    groups.flatMap(g => g.complaints.map(c => c.id))
+  );
+
+  const departments = [...new Set(data.map(c => c.department))];
+
+  document.getElementById("departmentReport").innerHTML =
+    departments.length ? departments.map(d => {
+      const items = data.filter(c => c.department === d);
+      return `
+        <tr>
+          <td>${escapeHTML(d)}</td>
+          <td>${items.length}</td>
+          <td>${items.filter(c => c.status === "Resolved").length}</td>
+          <td>${items.filter(c => repeatIds.has(c.id)).length}</td>
+        </tr>
+      `;
+    }).join("") :
+    `<tr><td colspan="4" class="empty">No data.</td></tr>`;
+
+  const months = {};
+
+  data.forEach(c => {
+    const month = c.date.slice(0,7);
+    months[month] = (months[month] || 0) + 1;
+  });
+
+  const entries = Object.entries(months).sort((a,b) => a[0].localeCompare(b[0]));
+  const max = Math.max(1,...entries.map(x => x[1]));
+
+  document.getElementById("monthlyReport").innerHTML =
+    entries.length ? entries.map(([month,count],i) => {
+      const previous = i > 0 ? entries[i-1][1] : null;
+      let trend = "—";
+
+      if (previous !== null) {
+        trend = count > previous ? "↑ Increase" :
+                count < previous ? "↓ Decrease" : "→ No change";
+      }
+
+      return `
+        <div class="bar-row">
+          <div class="bar-head">
+            <b>${escapeHTML(month)}</b>
+            <span>${count} | ${trend}</span>
+          </div>
+          <div class="bar"><span style="width:${count/max*100}%"></span></div>
+        </div>
+      `;
+    }).join("") :
+    `<p class="empty">No monthly data available.</p>`;
+}
+
+/* ==========================================
+   12. CSV EXPORT
+========================================== */
+
+function exportCSV() {
+  const data = visibleComplaints();
+
+  if (!data.length) return toast("No data to export.");
+
+  const headers = [
+    "Complaint ID","Date","Category","Description",
+    "Department","Complainant","Contact","Status"
+  ];
+
+  const rows = data.map(c => [
+    c.id,c.date,c.category,c.description,
+    c.department,c.complainant,c.contact,c.status
+  ]);
+
+  // Escape CSV fields and prevent spreadsheet formula execution.
+  const csvCell = value => {
+    let v = String(value ?? "");
+    if (/^[=+\-@\t\r]/.test(v)) v = "'" + v;
+    return '"' + v.replace(/"/g,'""') + '"';
+  };
+
+  const csv = "\uFEFF" +
+    [headers,...rows].map(row => row.map(csvCell).join(",")).join("\r\n");
+
+  const blob = new Blob([csv],{type:"text/csv;charset=utf-8;"});
+  const url = URL.createObjectURL(blob);
+
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "Complaint_Report.csv";
+  a.click();
+
+  URL.revokeObjectURL(url);
+  toast("CSV downloaded successfully.");
+}
+
+/* ==========================================
+   13. PDF PRINT REPORT
+========================================== */
+
+function printReport() {
+  if (!visibleComplaints().length) {
+    return toast("No complaints available for report.");
+  }
+
+  navigate("complaintsPage");
+  window.print();
+}
+
+/* ==========================================
+   14. ADMIN PANEL AND PERMISSIONS
+========================================== */
+
+function renderAdmin() {
+  if (!isAdmin()) return;
+
+  document.getElementById("usersTable").innerHTML =
+    users.map(u => `
+      <tr>
+        <td>${escapeHTML(u.name)}</td>
+        <td>${escapeHTML(u.email)}</td>
+        <td>
+          <select onchange="changeRole('${escapeHTML(u.id)}',this.value)"
+            ${u.id === currentUser.id ? "disabled" : ""}>
+            <option value="User" ${u.role === "User" ? "selected" : ""}>User</option>
+            <option value="Admin" ${u.role === "Admin" ? "selected" : ""}>Admin</option>
+          </select>
+        </td>
+        <td>${u.id === currentUser.id ? "Current Admin" : "Role Control"}</td>
+      </tr>
+    `).join("");
+
+  document.getElementById("adminComplaints").innerHTML =
+    complaints.length ? complaints.map(c => {
+      const owner = users.find(u => u.id === c.ownerId);
+      return `
+        <tr>
+          <td>${escapeHTML(c.id)}</td>
+          <td>${escapeHTML(owner?.name || "Unknown")}</td>
+          <td>${escapeHTML(c.department)}</td>
+          <td>
+            <select onchange="updateStatus('${escapeHTML(c.id)}',this.value)">
+              ${["Open","In Progress","Resolved"].map(s =>
+                `<option ${c.status === s ? "selected" : ""}>${s}</option>`
+              ).join("")}
+            </select>
+          </td>
+        </tr>
+      `;
+    }).join("") :
+    `<tr><td colspan="4" class="empty">No complaints available.</td></tr>`;
+}
+
+function changeRole(userId, role) {
+  if (!isAdmin()) return;
+
+  const user = users.find(u => u.id === userId);
+  if (!user || !["Admin","User"].includes(role)) return;
+
+  if (user.id === currentUser.id) {
+    return toast("You cannot change your own role here.");
+  }
+
+  user.role = role;
+  saveAll();
+  renderAdmin();
+  toast("User role updated.");
+}
+
+function updateStatus(id, newStatus) {
+  if (!isAdmin()) return toast("Admin permission required.");
+
+  if (!["Open","In Progress","Resolved"].includes(newStatus)) return;
+
+  const c = complaints.find(x => x.id === id);
+  if (!c) return;
+
+  if (c.status === newStatus) return;
+
+  c.status = newStatus;
+  c.updatedAt = new Date().toISOString();
+
+  c.history = c.history || [];
+  c.history.push({
+    status:newStatus,
+    note:"Status updated by administrator.",
+    time:new Date().toISOString(),
+    by:currentUser.name
+  });
+
+  saveAll();
+  refreshAll();
+  renderAdmin();
+  toast("Complaint status updated.");
+}
+
+/* ==========================================
+   15. SAMPLE DATA FOR DEMONSTRATION
+========================================== */
+
+function loadSampleData() {
+  if (!currentUser || !isAdmin()) {
+    return toast("Only Admin can load demo data.");
+  }
+
+  const sample = [
+    {
+      id:"DEMO-001",date:"2026-11-05",category:"Water Supply",
+      department:"Ward 5",
+      description:"Water supply problem in Ward 5 due to pipeline leakage.",
+      complainant:"Demo Person 1",contact:"",status:"Resolved"
+    },
+    {
+      id:"DEMO-002",date:"2026-11-12",category:"Water Supply",
+      department:"Ward 5",
+      description:"Pipeline leakage causing water supply problem in the area.",
+      complainant:"Demo Person 2",contact:"",status:"In Progress"
+    },
+    {
+      id:"DEMO-003",date:"2026-11-20",category:"Water Supply",
+      department:"Ward 5",
+      description:"Water supply is affected by pipeline leakage again.",
+      complainant:"Demo Person 3",contact:"",status:"Open"
+    },
+    {
+      id:"DEMO-004",date:"2026-11-10",category:"Electricity",
+      department:"Ward 8",
+      description:"Street light not working near the public park.",
+      complainant:"Demo Person 4",contact:"",status:"Open"
+    },
+    {
+      id:"DEMO-005",date:"2026-11-25",category:"Sanitation",
+      department:"Ward 3",
+      description:"Garbage collection is not happening regularly.",
+      complainant:"Demo Person 5",contact:"",status:"Resolved"
+    }
+  ];
+
+  let added = 0;
+
+  sample.forEach(s => {
+    if (complaints.some(c => c.id === s.id)) return;
+
+    const now = new Date().toISOString();
+
+    complaints.push({
+      ...s,
+      ownerId:currentUser.id,
+      history:[{
+        status:s.status,
+        note:"Sample complaint imported.",
+        time:now,
+        by:currentUser.name
+      }],
+      createdAt:now,
+      updatedAt:now
+    });
+
+    added++;
+  });
+
+  saveAll();
+  refreshAll();
+  toast(added + " sample complaints added.");
+}
+
+function clearAllComplaints() {
+  if (!isAdmin()) return;
+
+  if (!confirm("Delete ALL complaint records? This cannot be undone.")) return;
+
+  complaints = [];
+  saveAll();
+  refreshAll();
+  renderAdmin();
+  toast("All complaint records deleted.");
+}
+
+/* ==========================================
+   16. REFRESH ALL VIEWS
+========================================== */
+
+function refreshAll() {
+  populateCategories();
+  refreshDashboard();
+  renderComplaints();
+  renderRepeats();
+  renderReports();
+
+  if (isAdmin()) renderAdmin();
+}
+
+/* ==========================================
+   17. SESSION RESTORATION
+========================================== */
+
+/*
+  A local session ID is used only for convenience.
+  It is not a secure server-verified login session.
+*/
+
+(function restoreSession() {
+  const rawSession = localStorage.getItem(KEYS.session);
+  if (!rawSession) return;
+
+  try {
+    const sessionData = JSON.parse(rawSession);
+    const now = Date.now();
+
+    if (!sessionData.expiresAt || now > sessionData.expiresAt) {
+      localStorage.removeItem(KEYS.session);
+      return;
+    }
+
+    const user = users.find(u => u.id === sessionData.userId);
+
+    if (user && sessionData.token) {
+      currentUser = user;
+      enterDashboard();
+    } else {
+      localStorage.removeItem(KEYS.session);
+    }
+  } catch (e) {
+    localStorage.removeItem(KEYS.session);
+  }
+})();
+
+</script>
+</body>
+</html>
