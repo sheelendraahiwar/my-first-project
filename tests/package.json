@@ -1,0 +1,11 @@
+{
+  "name": "smart-complaint-system",
+  "version": "1.0.0",
+  "description": "Complaint registration and duplicate detection system",
+  "scripts": {
+    "test": "jest"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  }
+}
